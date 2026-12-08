@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deck-studio"
+version = "1.0.0"
+description = "Local-first audio-to-video studio"
+requires-python = ">=3.11"
+dependencies = [
+  "fastapi>=0.116,<1", "uvicorn>=0.35,<1", "httpx>=0.28,<1",
+  "pydantic-settings>=2.10,<3", "pillow>=11,<13", "pyyaml>=6,<7",
+  "python-multipart>=0.0.20,<1", "tzdata>=2025.2",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8,<10", "pytest-asyncio>=1,<2"]
+
+[tool.setuptools.packages.find]
+include = ["deck*"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+asyncio_default_fixture_loop_scope = "function"
